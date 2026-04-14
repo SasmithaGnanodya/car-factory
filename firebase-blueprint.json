@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "A vehicle available for sale in the dealership.",
+      "type": "object",
+      "properties": {
+        "make": { "type": "string", "description": "Manufacturer of the vehicle" },
+        "model": { "type": "string", "description": "Model name" },
+        "year": { "type": "number", "description": "Year of manufacture" },
+        "price": { "type": "number", "description": "Selling price" },
+        "mileage": { "type": "number", "description": "Distance traveled in miles" },
+        "fuelType": { "type": "string", "enum": ["Petrol", "Diesel", "Electric", "Hybrid"] },
+        "transmission": { "type": "string", "enum": ["Manual", "Automatic"] },
+        "bodyType": { "type": "string", "enum": ["SUV", "Sedan", "Hatchback", "Coupe", "Convertible", "Van"] },
+        "color": { "type": "string" },
+        "description": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" }, "description": "URLs of vehicle images" },
+        "featured": { "type": "boolean", "description": "Whether to show on homepage" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["make", "model", "year", "price", "images"]
+    },
+    "Booking": {
+      "title": "Service Booking",
+      "description": "A request for car service or maintenance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user who booked" },
+        "customerName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "vehicleReg": { "type": "string", "description": "Vehicle registration number" },
+        "serviceType": { "type": "string", "enum": ["Full Service", "Interim Service", "MOT", "Repair", "Maintenance"] },
+        "preferredDate": { "type": "string", "format": "date" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"], "default": "Pending" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "email", "vehicleReg", "serviceType", "preferredDate"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A general inquiry or financing request.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["General", "Financing", "Transport", "Vehicle"] },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "message": { "type": "string" },
+        "vehicleId": { "type": "string", "description": "Optional vehicle ID if inquiring about a specific car" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"], "default": "user" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": { "schema": "Vehicle", "description": "Collection of vehicles for sale" },
+    "/bookings/{bookingId}": { "schema": "Booking", "description": "Collection of service bookings" },
+    "/inquiries/{inquiryId}": { "schema": "Inquiry", "description": "Collection of inquiries" },
+    "/users/{userId}": { "schema": "User", "description": "Collection of user profiles" }
+  }
+}
